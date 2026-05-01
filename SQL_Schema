@@ -1,0 +1,517 @@
+--
+-- PostgreSQL database dump
+--
+
+\restrict iZWcQeKBRIjVS1YbD6Be0uqZ4Q9v1yjVyrskQL5VjzFLBG8m3dWVyKWRP4D8STI
+
+-- Dumped from database version 18.3
+-- Dumped by pg_dump version 18.3
+
+-- Started on 2026-04-28 07:19:59
+
+SET statement_timeout = 0;
+SET lock_timeout = 0;
+SET idle_in_transaction_session_timeout = 0;
+SET transaction_timeout = 0;
+SET client_encoding = 'UTF8';
+SET standard_conforming_strings = on;
+SELECT pg_catalog.set_config('search_path', '', false);
+SET check_function_bodies = false;
+SET xmloption = content;
+SET client_min_messages = warning;
+SET row_security = off;
+
+SET default_tablespace = '';
+
+SET default_table_access_method = heap;
+
+--
+-- TOC entry 224 (class 1259 OID 20816)
+-- Name: dim_branch; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public.dim_branch (
+    branch_key integer NOT NULL,
+    branch_id character varying(20) NOT NULL,
+    branch_name character varying(100) NOT NULL,
+    state character varying(50) NOT NULL
+);
+
+
+ALTER TABLE public.dim_branch OWNER TO postgres;
+
+--
+-- TOC entry 223 (class 1259 OID 20815)
+-- Name: dim_branch_branch_key_seq; Type: SEQUENCE; Schema: public; Owner: postgres
+--
+
+CREATE SEQUENCE public.dim_branch_branch_key_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER SEQUENCE public.dim_branch_branch_key_seq OWNER TO postgres;
+
+--
+-- TOC entry 5017 (class 0 OID 0)
+-- Dependencies: 223
+-- Name: dim_branch_branch_key_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
+--
+
+ALTER SEQUENCE public.dim_branch_branch_key_seq OWNED BY public.dim_branch.branch_key;
+
+
+--
+-- TOC entry 222 (class 1259 OID 20803)
+-- Name: dim_customer; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public.dim_customer (
+    customer_key integer NOT NULL,
+    customer_id character varying(20) NOT NULL,
+    customer_name character varying(100) NOT NULL,
+    tier character varying(20) NOT NULL,
+    is_current boolean DEFAULT true,
+    valid_from date NOT NULL,
+    valid_to date
+);
+
+
+ALTER TABLE public.dim_customer OWNER TO postgres;
+
+--
+-- TOC entry 221 (class 1259 OID 20802)
+-- Name: dim_customer_customer_key_seq; Type: SEQUENCE; Schema: public; Owner: postgres
+--
+
+CREATE SEQUENCE public.dim_customer_customer_key_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER SEQUENCE public.dim_customer_customer_key_seq OWNER TO postgres;
+
+--
+-- TOC entry 5018 (class 0 OID 0)
+-- Dependencies: 221
+-- Name: dim_customer_customer_key_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
+--
+
+ALTER SEQUENCE public.dim_customer_customer_key_seq OWNED BY public.dim_customer.customer_key;
+
+
+--
+-- TOC entry 220 (class 1259 OID 20786)
+-- Name: dim_date; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public.dim_date (
+    date_key integer NOT NULL,
+    full_date date NOT NULL,
+    day integer NOT NULL,
+    month integer NOT NULL,
+    month_name character varying(20) NOT NULL,
+    quarter integer NOT NULL,
+    year integer NOT NULL,
+    week_number integer NOT NULL,
+    is_weekend boolean NOT NULL
+);
+
+
+ALTER TABLE public.dim_date OWNER TO postgres;
+
+--
+-- TOC entry 219 (class 1259 OID 20785)
+-- Name: dim_date_date_key_seq; Type: SEQUENCE; Schema: public; Owner: postgres
+--
+
+CREATE SEQUENCE public.dim_date_date_key_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER SEQUENCE public.dim_date_date_key_seq OWNER TO postgres;
+
+--
+-- TOC entry 5019 (class 0 OID 0)
+-- Dependencies: 219
+-- Name: dim_date_date_key_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
+--
+
+ALTER SEQUENCE public.dim_date_date_key_seq OWNED BY public.dim_date.date_key;
+
+
+--
+-- TOC entry 226 (class 1259 OID 20827)
+-- Name: dim_product; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public.dim_product (
+    product_key integer NOT NULL,
+    product_id character varying(20) NOT NULL,
+    product_name character varying(100) NOT NULL,
+    product_type character varying(50) NOT NULL
+);
+
+
+ALTER TABLE public.dim_product OWNER TO postgres;
+
+--
+-- TOC entry 225 (class 1259 OID 20826)
+-- Name: dim_product_product_key_seq; Type: SEQUENCE; Schema: public; Owner: postgres
+--
+
+CREATE SEQUENCE public.dim_product_product_key_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER SEQUENCE public.dim_product_product_key_seq OWNER TO postgres;
+
+--
+-- TOC entry 5020 (class 0 OID 0)
+-- Dependencies: 225
+-- Name: dim_product_product_key_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
+--
+
+ALTER SEQUENCE public.dim_product_product_key_seq OWNED BY public.dim_product.product_key;
+
+
+--
+-- TOC entry 228 (class 1259 OID 20838)
+-- Name: fact_transactions; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public.fact_transactions (
+    transaction_key integer NOT NULL,
+    txn_id character varying(20) NOT NULL,
+    date_key integer,
+    customer_key integer,
+    branch_key integer,
+    product_key integer,
+    txn_type character varying(20) NOT NULL,
+    channel character varying(20) NOT NULL,
+    amount numeric(15,2) NOT NULL,
+    balance_after numeric(15,2)
+);
+
+
+ALTER TABLE public.fact_transactions OWNER TO postgres;
+
+--
+-- TOC entry 227 (class 1259 OID 20837)
+-- Name: fact_transactions_transaction_key_seq; Type: SEQUENCE; Schema: public; Owner: postgres
+--
+
+CREATE SEQUENCE public.fact_transactions_transaction_key_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER SEQUENCE public.fact_transactions_transaction_key_seq OWNER TO postgres;
+
+--
+-- TOC entry 5021 (class 0 OID 0)
+-- Dependencies: 227
+-- Name: fact_transactions_transaction_key_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
+--
+
+ALTER SEQUENCE public.fact_transactions_transaction_key_seq OWNED BY public.fact_transactions.transaction_key;
+
+
+--
+-- TOC entry 4833 (class 2604 OID 20819)
+-- Name: dim_branch branch_key; Type: DEFAULT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.dim_branch ALTER COLUMN branch_key SET DEFAULT nextval('public.dim_branch_branch_key_seq'::regclass);
+
+
+--
+-- TOC entry 4831 (class 2604 OID 20806)
+-- Name: dim_customer customer_key; Type: DEFAULT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.dim_customer ALTER COLUMN customer_key SET DEFAULT nextval('public.dim_customer_customer_key_seq'::regclass);
+
+
+--
+-- TOC entry 4830 (class 2604 OID 20789)
+-- Name: dim_date date_key; Type: DEFAULT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.dim_date ALTER COLUMN date_key SET DEFAULT nextval('public.dim_date_date_key_seq'::regclass);
+
+
+--
+-- TOC entry 4834 (class 2604 OID 20830)
+-- Name: dim_product product_key; Type: DEFAULT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.dim_product ALTER COLUMN product_key SET DEFAULT nextval('public.dim_product_product_key_seq'::regclass);
+
+
+--
+-- TOC entry 4835 (class 2604 OID 20841)
+-- Name: fact_transactions transaction_key; Type: DEFAULT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.fact_transactions ALTER COLUMN transaction_key SET DEFAULT nextval('public.fact_transactions_transaction_key_seq'::regclass);
+
+
+--
+-- TOC entry 5007 (class 0 OID 20816)
+-- Dependencies: 224
+-- Data for Name: dim_branch; Type: TABLE DATA; Schema: public; Owner: postgres
+--
+
+COPY public.dim_branch (branch_key, branch_id, branch_name, state) FROM stdin;
+\.
+
+
+--
+-- TOC entry 5005 (class 0 OID 20803)
+-- Dependencies: 222
+-- Data for Name: dim_customer; Type: TABLE DATA; Schema: public; Owner: postgres
+--
+
+COPY public.dim_customer (customer_key, customer_id, customer_name, tier, is_current, valid_from, valid_to) FROM stdin;
+\.
+
+
+--
+-- TOC entry 5003 (class 0 OID 20786)
+-- Dependencies: 220
+-- Data for Name: dim_date; Type: TABLE DATA; Schema: public; Owner: postgres
+--
+
+COPY public.dim_date (date_key, full_date, day, month, month_name, quarter, year, week_number, is_weekend) FROM stdin;
+\.
+
+
+--
+-- TOC entry 5009 (class 0 OID 20827)
+-- Dependencies: 226
+-- Data for Name: dim_product; Type: TABLE DATA; Schema: public; Owner: postgres
+--
+
+COPY public.dim_product (product_key, product_id, product_name, product_type) FROM stdin;
+\.
+
+
+--
+-- TOC entry 5011 (class 0 OID 20838)
+-- Dependencies: 228
+-- Data for Name: fact_transactions; Type: TABLE DATA; Schema: public; Owner: postgres
+--
+
+COPY public.fact_transactions (transaction_key, txn_id, date_key, customer_key, branch_key, product_key, txn_type, channel, amount, balance_after) FROM stdin;
+\.
+
+
+--
+-- TOC entry 5022 (class 0 OID 0)
+-- Dependencies: 223
+-- Name: dim_branch_branch_key_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
+--
+
+SELECT pg_catalog.setval('public.dim_branch_branch_key_seq', 1, false);
+
+
+--
+-- TOC entry 5023 (class 0 OID 0)
+-- Dependencies: 221
+-- Name: dim_customer_customer_key_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
+--
+
+SELECT pg_catalog.setval('public.dim_customer_customer_key_seq', 1, false);
+
+
+--
+-- TOC entry 5024 (class 0 OID 0)
+-- Dependencies: 219
+-- Name: dim_date_date_key_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
+--
+
+SELECT pg_catalog.setval('public.dim_date_date_key_seq', 1, false);
+
+
+--
+-- TOC entry 5025 (class 0 OID 0)
+-- Dependencies: 225
+-- Name: dim_product_product_key_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
+--
+
+SELECT pg_catalog.setval('public.dim_product_product_key_seq', 1, false);
+
+
+--
+-- TOC entry 5026 (class 0 OID 0)
+-- Dependencies: 227
+-- Name: fact_transactions_transaction_key_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
+--
+
+SELECT pg_catalog.setval('public.fact_transactions_transaction_key_seq', 1, false);
+
+
+--
+-- TOC entry 4841 (class 2606 OID 20825)
+-- Name: dim_branch dim_branch_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.dim_branch
+    ADD CONSTRAINT dim_branch_pkey PRIMARY KEY (branch_key);
+
+
+--
+-- TOC entry 4839 (class 2606 OID 20814)
+-- Name: dim_customer dim_customer_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.dim_customer
+    ADD CONSTRAINT dim_customer_pkey PRIMARY KEY (customer_key);
+
+
+--
+-- TOC entry 4837 (class 2606 OID 20800)
+-- Name: dim_date dim_date_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.dim_date
+    ADD CONSTRAINT dim_date_pkey PRIMARY KEY (date_key);
+
+
+--
+-- TOC entry 4843 (class 2606 OID 20836)
+-- Name: dim_product dim_product_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.dim_product
+    ADD CONSTRAINT dim_product_pkey PRIMARY KEY (product_key);
+
+
+--
+-- TOC entry 4845 (class 2606 OID 20848)
+-- Name: fact_transactions fact_transactions_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.fact_transactions
+    ADD CONSTRAINT fact_transactions_pkey PRIMARY KEY (transaction_key);
+
+
+--
+-- TOC entry 4846 (class 1259 OID 20871)
+-- Name: idx_fact_branch; Type: INDEX; Schema: public; Owner: postgres
+--
+
+CREATE INDEX idx_fact_branch ON public.fact_transactions USING btree (branch_key);
+
+
+--
+-- TOC entry 4847 (class 1259 OID 20870)
+-- Name: idx_fact_customer; Type: INDEX; Schema: public; Owner: postgres
+--
+
+CREATE INDEX idx_fact_customer ON public.fact_transactions USING btree (customer_key);
+
+
+--
+-- TOC entry 4848 (class 1259 OID 20869)
+-- Name: idx_fact_date; Type: INDEX; Schema: public; Owner: postgres
+--
+
+CREATE INDEX idx_fact_date ON public.fact_transactions USING btree (date_key);
+
+
+--
+-- TOC entry 4849 (class 1259 OID 20872)
+-- Name: idx_fact_product; Type: INDEX; Schema: public; Owner: postgres
+--
+
+CREATE INDEX idx_fact_product ON public.fact_transactions USING btree (product_key);
+
+
+--
+-- TOC entry 4850 (class 1259 OID 20873)
+-- Name: idx_fact_txn_date; Type: INDEX; Schema: public; Owner: postgres
+--
+
+CREATE INDEX idx_fact_txn_date ON public.fact_transactions USING btree (txn_type);
+
+
+--
+-- TOC entry 4851 (class 2606 OID 20859)
+-- Name: fact_transactions fact_transactions_branch_key_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.fact_transactions
+    ADD CONSTRAINT fact_transactions_branch_key_fkey FOREIGN KEY (branch_key) REFERENCES public.dim_branch(branch_key);
+
+
+--
+-- TOC entry 4852 (class 2606 OID 20854)
+-- Name: fact_transactions fact_transactions_customer_key_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.fact_transactions
+    ADD CONSTRAINT fact_transactions_customer_key_fkey FOREIGN KEY (customer_key) REFERENCES public.dim_customer(customer_key);
+
+
+--
+-- TOC entry 4853 (class 2606 OID 20849)
+-- Name: fact_transactions fact_transactions_date_key_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.fact_transactions
+    ADD CONSTRAINT fact_transactions_date_key_fkey FOREIGN KEY (date_key) REFERENCES public.dim_date(date_key);
+
+
+--
+-- TOC entry 4854 (class 2606 OID 20864)
+-- Name: fact_transactions fact_transactions_product_key_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.fact_transactions
+    ADD CONSTRAINT fact_transactions_product_key_fkey FOREIGN KEY (product_key) REFERENCES public.dim_product(product_key);
+
+-- Monthly aggregation table for faster dashboard queries
+-- Summarises total transactions and revenue by branch per month
+
+CREATE TABLE Agg_Monthly_Branch_Revenue (
+    agg_key             SERIAL PRIMARY KEY,
+    year                INT NOT NULL,
+    month               INT NOT NULL,
+    branch_key          INT REFERENCES Dim_Branch(branch_key),
+    total_transactions  INT NOT NULL,
+    total_amount        NUMERIC(15,2) NOT NULL
+);
+
+
+-- Completed on 2026-04-28 07:19:59
+
+--
+-- PostgreSQL database dump complete
+--
+
+\unrestrict iZWcQeKBRIjVS1YbD6Be0uqZ4Q9v1yjVyrskQL5VjzFLBG8m3dWVyKWRP4D8STI
+
